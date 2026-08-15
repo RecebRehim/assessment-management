@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: assessment-management
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/assessment}
+    username: ${SPRING_DATASOURCE_USERNAME:assessment}
+    password: ${SPRING_DATASOURCE_PASSWORD:assessment}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  bootstrap:
+    admin-email: ${APP_ADMIN_EMAIL:admin@assessment.local}
+    admin-password: ${APP_ADMIN_PASSWORD:Admin123!}
+    admin-name: System Admin
+    analyst-email: ${APP_ANALYST_EMAIL:analyst@assessment.local}
+    analyst-password: ${APP_ANALYST_PASSWORD:Analyst123!}
+    analyst-name: System Analyst
+  ollama:
+    base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+    model: ${OLLAMA_MODEL:llama3.2}
+    timeout-seconds: 60
