@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:assessment_test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  bootstrap:
+    admin-email: admin@assessment.local
+    admin-password: Admin123!
+    admin-name: System Admin
+    analyst-email: analyst@assessment.local
+    analyst-password: Analyst123!
+    analyst-name: System Analyst
+  ollama:
+    base-url: http://127.0.0.1:9
+    model: test-model
+    timeout-seconds: 1
